@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Báo Học Phí - Đỗ Mạnh Hưng</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            800: '#1e3a8a',
+                            900: '#172554',
+                        },
+                        bidv: {
+                            light: '#ecfdf5',
+                            border: '#a7f3d0',
+                            text: '#047857',
+                            main: '#006a5b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+
+        /* Tối ưu hóa giao diện khi In (Print) */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: 1px solid #d1d5db !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+                border-radius: 0 !important;
+            }
+            .page-container {
+                padding: 0 !important;
+            }
+        }
+
+        /* Hiệu ứng xuất hiện cho Modal */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- Khung chứa chính -->
+    <div class="page-container max-w-4xl mx-auto px-4 py-6 sm:py-10">
+        
+        <!-- Thanh công cụ phía trên (Ẩn khi in) -->
+        <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div class="flex items-center gap-2 text-sm text-slate-600">
+                <svg class="w-4 h-4 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                <span>Mã phiếu điện tử: <strong class="text-slate-800 font-semibold">PB-20262-TMU-0842</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="handlePrint()" class="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-lg text-sm font-medium shadow-sm transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    In phiếu báo
+                </button>
+                <button onclick="handleDownloadPDF()" class="inline-flex items-center gap-2 px-4 py-2 bg-white hover:bg-slate-50 text-brand-700 border border-brand-200 rounded-lg text-sm font-medium shadow-sm transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    Tải xuống PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- TỜ PHIẾU BÁO HỌC PHÍ CHÍNH THỨC -->
+        <main class="print-shadow-none bg-white rounded-2xl shadow-xl shadow-slate-200/70 border border-slate-200 overflow-hidden">
+            
+            <!-- Dải màu trang trí trên cùng -->
+            <div class="h-2 bg-gradient-to-r from-brand-900 via-brand-700 to-bidv-main"></div>
+
+            <!-- 1. HEADER: Thông tin trường học & Tiêu đề chính -->
+            <header class="p-6 sm:p-8 border-b border-slate-200 bg-slate-50/50">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                    <!-- Logo & Tên trường -->
+                    <div class="flex items-center gap-4">
+                        <div class="shrink-0 w-16 h-16 rounded-2xl bg-brand-900 text-white flex flex-col items-center justify-center shadow-md select-none border border-brand-800">
+                            <svg class="w-7 h-7 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path>
+                            </svg>
+                            <span class="text-[11px] font-extrabold tracking-widest leading-none mt-0.5 text-white">TMU</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Bộ Giáo dục và Đào tạo</p>
+                            <h2 class="text-lg sm:text-xl font-bold text-brand-900 uppercase tracking-tight">Trường Đại học Thương mại</h2>
+                            <p class="text-sm font-medium text-slate-600">Phòng Tài chính - Kế toán</p>
+                        </div>
+                    </div>
+
+                    <!-- Quốc hiệu / Ngày lập phiếu -->
+                    <div class="text-left md:text-right text-sm text-slate-500 border-l-2 md:border-l-0 border-brand-200 pl-3 md:pl-0">
+                        <p class="font-semibold text-slate-700">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
+                        <p class="text-xs mb-2">Độc lập - Tự do - Hạnh phúc</p>
+                        <p class="text-xs text-slate-500">Ngày lập phiếu: <span class="font-medium text-slate-700">27/12/2026</span></p>
+                    </div>
+                </div>
+
+                <!-- Tiêu đề chính của phiếu -->
+                <div class="mt-8 text-center">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-brand-900 tracking-wide uppercase">
+                        Phiếu Báo Học Phí
+                    </h1>
+                    <p class="mt-1.5 text-sm sm:text-base text-slate-600 font-medium">
+                        Học kỳ II - Năm học 2025 - 2026
+                    </p>
+                    <div class="w-24 h-1 bg-brand-700 mx-auto mt-3 rounded-full"></div>
+                </div>
+            </header>
+
+            <!-- Nội dung chính -->
+            <div class="p-6 sm:p-8 space-y-8">
+                
+                <!-- 2. THÔNG TIN SINH VIÊN -->
+                <section>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-brand-900 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-brand-700"></span>
+                            Thông tin sinh viên
+                        </h3>
+                        <!-- Trạng thái thanh toán (Badge) -->
+                        <div id="statusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 w-fit">
+                            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                            Chưa thanh toán
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 bg-slate-50 p-5 rounded-xl border border-slate-200/80">
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Họ và tên sinh viên</p>
+                            <p class="mt-1 text-base font-bold text-slate-900">Đỗ Mạnh Hưng</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Mã sinh viên</p>
+                            <p class="mt-1 text-base font-semibold text-brand-800 font-mono">24D210158</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Ngành học</p>
+                            <p class="mt-1 text-base font-semibold text-slate-800">Quản trị Nhân sự</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Khoa</p>
+                            <p class="mt-1 text-sm font-semibold text-slate-800">Quản trị Nhân lực</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Học kỳ / Năm học</p>
+                            <p class="mt-1 text-sm font-semibold text-slate-800">Học kỳ II - Năm học 2025 - 2026</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Hệ đào tạo</p>
+                            <p class="mt-1 text-sm font-semibold text-slate-800">Đại học chính quy</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500 uppercase tracking-wide">Hạn chót nộp tiền</p>
+                            <p class="mt-1 text-sm font-semibold text-rose-600">15/01/2027</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. CHI TIẾT KHOẢN THU / BẢNG KÊ HỌC PHÍ -->
+                <section>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-brand-900 flex items-center gap-2 mb-4">
+                        <span class="w-2 h-2 rounded-full bg-brand-700"></span>
+                        Chi tiết các khoản thu
+                    </h3>
+
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-brand-900 text-white text-xs uppercase tracking-wider">
+                                    <th class="py-3.5 px-4 font-semibold w-12 text-center">STT</th>
+                                    <th class="py-3.5 px-4 font-semibold">Nội dung khoản thu</th>
+                                    <th class="py-3.5 px-4 font-semibold text-center whitespace-nowrap">Số tín chỉ / ĐVT</th>
+                                    <th class="py-3.5 px-4 font-semibold text-right whitespace-nowrap">Đơn giá (VNĐ)</th>
+                                    <th class="py-3.5 px-4 font-semibold text-right whitespace-nowrap">Thành tiền (VNĐ)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-sm">
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="py-3.5 px-4 text-center text-slate-500">01</td>
+                                    <td class="py-3.5 px-4">
+                                        <p class="font-semibold text-slate-800">Học phí chính khóa học kỳ II</p>
+                                        <p class="text-xs text-slate-500 mt-0.5">Các học phần chuyên ngành Quản trị Nhân sự</p>
+                                    </td>
+                                    <td class="py-3.5 px-4 text-center text-slate-700">18 tín chỉ</td>
+                                    <td class="py-3.5 px-4 text-right text-slate-700">1.150.000</td>
+                                    <td class="py-3.5 px-4 text-right font-semibold text-slate-900">20.700.000</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="py-3.5 px-4 text-center text-slate-500">02</td>
+                                    <td class="py-3.5 px-4">
+                                        <p class="font-semibold text-slate-800">Học phần thực hành &amp; Kỹ năng nghề nghiệp</p>
+                                        <p class="text-xs text-slate-500 mt-0.5">Phòng máy mô phỏng nghiệp vụ nhân sự &amp; tuyển dụng</p>
+                                    </td>
+                                    <td class="py-3.5 px-4 text-center text-slate-700">01 học phần</td>
+                                    <td class="py-3.5 px-4 text-right text-slate-700">1.300.000</td>
+                                    <td class="py-3.5 px-4 text-right font-semibold text-slate-900">1.300.000</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="py-3.5 px-4 text-center text-slate-500">03</td>
+                                    <td class="py-3.5 px-4">
+                                        <p class="font-semibold text-slate-800">Lệ phí dịch vụ đào tạo &amp; Thư viện số</p>
+                                        <p class="text-xs text-slate-500 mt-0.5">Học liệu điện tử và cơ sở dữ liệu trực tuyến</p>
+                                    </td>
+                                    <td class="py-3.5 px-4 text-center text-slate-700">Học kỳ</td>
+                                    <td class="py-3.5 px-4 text-right text-slate-700">1.000.000</td>
+                                    <td class="py-3.5 px-4 text-right font-semibold text-slate-900">1.000.000</td>
+                                </tr>
+                            </tbody>
+                            <!-- Tổng cộng -->
+                            <tfoot>
+                                <tr class="bg-brand-50/70 border-t-2 border-brand-200">
+                                    <td colspan="4" class="py-4 px-4 text-right font-bold text-brand-900 uppercase text-sm">
+                                        Tổng cộng số tiền sinh viên phải nộp:
+                                    </td>
+                                    <td class="py-4 px-4 text-right font-extrabold text-xl text-brand-900 whitespace-nowrap">
+                                        23.000.000 VNĐ
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <!-- Số tiền bằng chữ -->
+                    <div class="mt-3 px-4 py-3 bg-slate-50 rounded-lg border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+                        <span class="text-slate-600">Bằng chữ: <strong class="italic text-slate-900 font-semibold">Hai mươi ba triệu đồng chẵn.</strong></span>
+                        <span class="text-xs text-slate-500">(Đã bao gồm đầy đủ các khoản thu trong học kỳ)</span>
+                    </div>
+                </section>
+
+                <!-- 4. HÌNH THỨC THANH TOÁN: NGÂN HÀNG BIDV (ĐÃ LIÊN KẾT) -->
+                <section>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-brand-900 flex items-center gap-2 mb-4">
+                        <span class="w-2 h-2 rounded-full bg-brand-700"></span>
+                        Hình thức thanh toán
+                    </h3>
+
+                    <div class="p-5 rounded-xl border-2 border-bidv-border bg-bidv-light/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start sm:items-center gap-4">
+                            <!-- Biểu tượng Ngân hàng BIDV -->
+                            <div class="w-14 h-14 rounded-xl bg-bidv-main text-white flex flex-col items-center justify-center shadow-sm shrink-0">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 10h18M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2zm4 8h4"></path>
+                                </svg>
+                                <span class="text-[9px] font-bold tracking-wider uppercase mt-0.5">BIDV</span>
+                            </div>
+                            
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h4 class="text-base sm:text-lg font-bold text-slate-900">Ngân hàng BIDV (Đã liên kết)</h4>
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                        <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        Đã liên kết
+                                    </span>
+                                </div>
+                                <p class="text-sm text-slate-600 mt-1">
+                                    Ngân hàng TMCP Đầu tư và Phát triển Việt Nam • Trích nợ tự động tài khoản sinh viên
+                                </p>
+                                <p class="text-xs text-slate-500 mt-1 font-mono">
+                                    Số tài khoản liên kết: <span class="font-semibold text-slate-700">89********</span> • Chủ TK: <span class="font-semibold text-slate-700">DO MANH HUNG</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Nút Xác nhận thanh toán (Ẩn khi in) -->
+                        <div class="no-print shrink-0">
+                            <button id="payBtn" onclick="openPaymentModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-brand-900 hover:bg-brand-800 text-white text-sm font-semibold rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Xác nhận thanh toán
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. LƯU Ý & CHỮ KÝ -->
+                <section class="pt-4 border-t border-slate-200 flex flex-col md:flex-row justify-between gap-8 text-sm">
+                    <div class="md:w-3/5 space-y-1.5 text-slate-600 text-xs sm:text-sm leading-relaxed">
+                        <p class="font-bold text-slate-800">Lưu ý quan trọng:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Sinh viên vui lòng kiểm tra kỹ thông tin cá nhân và số tiền trước khi xác nhận nộp học phí.</li>
+                            <li>Phiếu báo này có giá trị làm căn cứ đối soát tài chính trong học kỳ II năm học 2026 - 2027.</li>
+                            <li>Mọi thắc mắc xin liên hệ Phòng Tài chính - Kế toán (Phòng P102, Nhà A) hoặc hotline hỗ trợ sinh viên.</li>
+                        </ul>
+                    </div>
+
+                    <div class="md:w-2/5 text-center space-y-1">
+                        <p class="text-xs italic text-slate-500">Hà Nội, ngày 27 tháng 12 năm 2026</p>
+                        <p class="font-bold text-slate-800 uppercase text-xs sm:text-sm">TL. Hiệu trưởng</p>
+                        <p class="font-semibold text-slate-700 text-xs sm:text-sm">Trưởng phòng Tài chính - Kế toán</p>
+                        <!-- Con dấu mô phỏng điện tử -->
+                        <div class="py-3 flex justify-center">
+                            <div class="px-4 py-1.5 border-2 border-dashed border-emerald-600/70 bg-emerald-50/50 rounded-md text-emerald-700 text-xs font-bold tracking-wide uppercase">
+                                Đã xác thực điện tử
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500">(Ký và đóng dấu điện tử bởi hệ thống)</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Chân trang thông tin (Ẩn khi in) -->
+        <footer class="no-print mt-6 text-center text-xs text-slate-500">
+            <p>© 2026 Trường Đại học Thương mại • Hệ thống Phiếu báo học phí điện tử</p>
+        </footer>
+    </div>
+
+    <!-- MODAL XÁC NHẬN THANH TOÁN -->
+    <div id="paymentModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="modal-animate bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h3 class="text-lg font-bold text-brand-900">Thông tin thanh toán</h3>
+                <button onclick="closePaymentModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="p-6 space-y-4 text-sm">
+                <p class="text-sm font-semibold text-bidv-text bg-emerald-50 p-3.5 rounded-lg border border-emerald-200 text-center">
+                    Vui lòng chuyển tiền vào tài khoản sinh viên đã liên kết
+                </p>
+
+                <div class="space-y-2.5 text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Ngân hàng:</span>
+                        <span class="font-semibold text-bidv-text">Ngân hàng BIDV (Đã liên kết)</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Số tài khoản:</span>
+                        <span class="font-mono font-semibold text-slate-900">89********</span>
+                    </div>
+                    <div class="flex justify-between pt-2 border-t border-slate-200">
+                        <span class="text-slate-500">Số tiền:</span>
+                        <span class="font-extrabold text-brand-900 text-base">23.000.000 VNĐ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end">
+                <button onclick="closePaymentModal()" class="px-5 py-2 text-sm font-semibold text-white bg-brand-900 hover:bg-brand-800 rounded-lg shadow-sm transition-colors cursor-pointer">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST THÔNG BÁO (Thay thế alert) -->
+    <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl shadow-lg border bg-white text-slate-800 text-sm font-medium transition-all">
+        <span id="toastIcon"></span>
+        <span id="toastMessage">Thông báo</span>
+    </div>
+
+    <script>
+        /**
+         * Hiển thị thông báo dạng Toast ở góc dưới màn hình
+         */
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMessage.textContent = message;
+
+            if (type === 'success') {
+                toast.className = 'no-print fixed bottom-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border border-emerald-200 bg-emerald-50 text-emerald-900 text-sm font-medium';
+                toastIcon.innerHTML = `<svg class="w-5 h-5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>`;
+            } else {
+                toast.className = 'no-print fixed bottom-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border border-blue-200 bg-blue-50 text-blue-900 text-sm font-medium';
+                toastIcon.innerHTML = `<svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>`;
+            }
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        /**
+         * Mở hộp thoại xác nhận thanh toán
+         */
+        function openPaymentModal() {
+            const modal = document.getElementById('paymentModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        /**
+         * Đóng hộp thoại xác nhận thanh toán
+         */
+        function closePaymentModal() {
+            const modal = document.getElementById('paymentModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * In phiếu báo học phí
+         */
+        function handlePrint() {
+            window.print();
+        }
+
+        /**
+         * Tải xuống PDF (gợi ý người dùng chọn Lưu dưới dạng PDF trong hộp thoại in)
+         */
+        function handleDownloadPDF() {
+            showToast('Đang mở trình lưu PDF... Hãy chọn "Lưu dưới dạng PDF".', 'info');
+            setTimeout(() => {
+                window.print();
+            }, 600);
+        }
+
+        // Đóng modal khi click ra ngoài vùng nội dung
+        document.getElementById('paymentModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePaymentModal();
+            }
+        });
+    </script>
+</body>
+</html>
